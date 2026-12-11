@@ -27,12 +27,18 @@
 //   bd-starter.v1.chat.<businessId>     { version, list: [{ id, title, at, turns: [{ question, at, text, sent, error, model, requests, ms, problems, steps }] }] }
 //     — "Ask AI" conversations (briefs/chat.js), newest first, the last 30. Deleted one by one on
 //       the Ask AI page, or all with "Forget this file". Reset keeps them.
+//   bd-starter.v1.attendance            { version, classes: [{ id, name, students }], sessions: [{ id, classId, date, marks, updated_at }] }
+//     — the "Attendance" page (core/attendance.js): the teacher's classes and who came to each
+//       lesson. Typed in by the teacher, not read from the Excel, so "Forget this file" and
+//       "Clear decisions and notes" keep it; it is removed only by deleting a class there.
 //
 // One prefix per site. GitHub Pages serves every repository of an account from one address
 // (name.github.io/shop-a/, name.github.io/shop-b/) and a browser keeps one storage per address,
 // so without the site's folder in the keys two copies of this dashboard would share one Excel.
 // The keys above are therefore bd-starter.v1@/shop-a/.workbook and so on; a site at the root of
 // its address (npm run dev, a custom domain) keeps the plain bd-starter.v1 prefix.
+
+import { cleanAttendance } from '../core/attendance.js';
 
 export const BASE_PREFIX = 'bd-starter.v1';
 
@@ -280,6 +286,9 @@ export function createStateStore(storage, prefix = PREFIX) {
     aiPlan(id) { return cleanAiPlan(read(aiKey(id))); },
     saveAiPlan(id, plan) { const c = cleanAiPlan({ ...plan, version: 1 }); return c ? write(aiKey(id), c) : false; },
     forgetAiPlan(id) { try { storage.removeItem(aiKey(id)); return true; } catch { return false; } },
+    // The Attendance page's classes and lessons (empty lists when none).
+    attendance() { return cleanAttendance(read(`${prefix}.attendance`)); },
+    saveAttendance(data) { return write(`${prefix}.attendance`, cleanAttendance({ ...data, version: 1 })); },
     // The viewer's own Gemini API key ('' when none).
     geminiKey() { const g = read(`${prefix}.gemini`); return g && typeof g === 'object' && g.version === 1 && typeof g.key === 'string' ? g.key.trim().slice(0, 200) : ''; },
     setGeminiKey(key) { return write(`${prefix}.gemini`, { version: 1, key: String(key).trim() }); },

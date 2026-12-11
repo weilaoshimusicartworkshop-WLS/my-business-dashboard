@@ -19,6 +19,7 @@ import { renderCalendar } from './ui/pages/calendar.js';
 import { renderBrief } from './ui/pages/brief.js';
 import { renderChat } from './ui/pages/chat.js';
 import { renderAbout } from './ui/pages/about.js';
+import { renderAttendance } from './ui/pages/attendance.js';
 import { renderExcelStart, restoreWorkbook, pickExcel, forgetExcel, pendingMatch, renderMatchPage } from './ui/pages/excel.js';
 
 // If the records fail their checks (for example after replacing the data), show the
@@ -61,6 +62,8 @@ function boot() {
   registerPage('calendar', guarded(renderCalendar));
   registerPage('brief', guarded(renderBrief));
   registerPage('chat', guarded(renderChat));
+  // Attendance does not need the Excel: a teacher can use it without opening a file.
+  registerPage('attendance', renderAttendance);
   registerPage('about', renderAbout);
 
   initShell();

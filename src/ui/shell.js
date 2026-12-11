@@ -14,6 +14,7 @@ import { PREFIX } from '../storage/local-state.js';
 // Menu entries: page id → English name (translated with tl, or the business's own label).
 const NAV = [
   ['overview', () => tl('Overview')],
+  ['attendance', () => tl('Attendance')],
   ['sales', () => labelTl('sales', 'Sales')],
   ['customers', () => labelTl('customers', 'Customers')],
   ['payments', () => labelTl('payments', 'Payments')],

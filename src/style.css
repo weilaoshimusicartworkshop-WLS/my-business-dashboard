@@ -419,3 +419,32 @@ body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
   background: repeating-linear-gradient(to bottom, var(--axis) 0 1px, transparent 1px 2px); opacity: 0.7; }
 #business-name::before { content: "\266A"; color: var(--gold); font-weight: 400; margin-right: 6px; }
 .sidenav a .ico { width: 21px; height: 21px; stroke-width: 1.5; }
+
+/* Attendance: big name buttons, one tap each. The mark is shown as a symbol and a word, not colour alone. */
+.spacer { flex: 1; }
+.att-bar .row + .row { margin-top: 12px; }
+.att-actions .att-all { font-size: 16px; padding: 10px 22px; }
+.att-sum { margin: 12px 0 0; color: var(--ink-2); }
+.att-sum b { color: var(--brand); font-size: 18px; }
+.att-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.att-student { font: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 72px; padding: 12px 14px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; }
+.att-student:hover { background: var(--surface-2); }
+.att-student:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.att-name { font-size: 17px; font-weight: 600; word-break: break-word; }
+.att-mark { font-size: 13px; color: var(--muted); }
+.att-student.unmarked { border-style: dashed; border-color: var(--warm-grey); }
+.att-student.present { background: var(--pro-bg); border-color: var(--pro-dot); }
+.att-student.present .att-mark { color: var(--pro-ink); font-weight: 600; }
+.att-student.absent { background: #fff; border-color: var(--overdue); }
+.att-student.absent .att-mark { color: var(--overdue); font-weight: 600; }
+.att-student.late { background: var(--pay-bg); border-color: var(--pay-dot); }
+.att-student.late .att-mark { color: var(--pay-ink); font-weight: 600; }
+.att-student.leave { background: var(--fol-bg); border-color: var(--fol-dot); }
+.att-student.leave .att-mark { color: var(--fol-ink); font-weight: 600; }
+tr.att-current { background: var(--brand-soft); }
+.att-form label { display: block; margin-bottom: 10px; }
+.att-form label > span { display: block; font-weight: 600; margin-bottom: 4px; }
+.att-form input[type="text"] { width: 100%; }
+.att-copy { font: inherit; }
+.att-empty { text-align: center; padding: 32px 20px; }
+@media (max-width: 520px) { .att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .att-actions .btn { flex: 1 1 100%; } }
