@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { collectDatasets, renderModule, OUTPUT } from '../scripts/pack-data.js';
+import { ATTENDANCE_URL_PATTERN } from '../scripts/site-config.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 function files(dir, ext) {
@@ -87,8 +88,8 @@ test('the single-file build is self-contained, works offline and holds no busine
   const body = html.slice(html.indexOf('<script>') + '<script>'.length, html.lastIndexOf('</script>'));
   const hash = createHash('sha256').update(body, 'utf8').digest('base64');
   assert.ok(html.includes(`script-src 'sha256-${hash}'`), 'CSP hash matches the inline script');
-  const urls = (html.match(/https?:\/\/[^\s'"`)<;]+/g) || []).filter(u => !NAMESPACES.test(u) && u !== GEMINI && !SHEET_HOSTS.includes(u));
-  assert.deepEqual(urls, [], 'no web addresses in the build other than the Gemini API and the attendance sheet hosts (XML namespace names aside)');
+  const urls = (html.match(/https?:\/\/[^\s'"`)<;]+/g) || []).filter(u => !NAMESPACES.test(u) && u !== GEMINI && !SHEET_HOSTS.includes(u) && !ATTENDANCE_URL_PATTERN.test(u));
+  assert.deepEqual(urls, [], 'no web addresses in the build other than the Gemini API, the attendance sheet hosts and the ATTENDANCE_URL web app (XML namespace names aside)');
   assert.doesNotMatch(html, /AIza[0-9A-Za-z_-]{20,}/, 'no API key in the build');
   assert.doesNotMatch(html, /new Worker|importScripts/, 'no Web Workers (the CSP would block them)');
   assert.doesNotMatch(html, /BS-001,BC-001,2026-08-20|RS-321|Demo Shopper/, 'no training records inside the file');
