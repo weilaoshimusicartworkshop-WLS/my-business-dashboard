@@ -448,3 +448,48 @@ tr.att-current { background: var(--brand-soft); }
 .att-copy { font: inherit; }
 .att-empty { text-align: center; padding: 32px 20px; }
 @media (max-width: 520px) { .att-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .att-actions .btn { flex: 1 1 100%; } }
+
+/* Attendance with the Google Sheet: teacher login, instruments, back office. */
+.linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; }
+.att-login { max-width: 760px; }
+.att-teachers { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+.att-teacher { font: inherit; display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: var(--radius); border: 2px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; font-weight: 600; text-align: left; }
+.att-teacher:hover { background: var(--surface-2); }
+.att-teacher.picked { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
+.att-teacher.picked::after { content: '✓'; margin-left: auto; }
+.att-teacher .ico { width: 20px; height: 20px; flex: none; }
+.att-login-row .att-pin { width: 160px; font-size: 18px; letter-spacing: 4px; }
+.att-error { color: var(--critical); font-weight: 600; }
+.att-hello { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; color: var(--brand); }
+.att-hello .ico { width: 22px; height: 22px; }
+.att-unsaved { margin: 8px 0 0; color: var(--warning-text); font-weight: 600; }
+.att-saved { margin: 8px 0 0; color: var(--good-text); }
+.att-student { position: relative; }
+.att-inst { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; margin-bottom: 2px; }
+.att-inst .ico { width: 26px; height: 26px; }
+.att-inst-name { font-size: 12px; color: var(--muted); }
+.inst-piano { background: var(--task-bg); color: var(--task-ink); }
+.inst-guzheng { background: var(--brand-soft); color: var(--brand-ink); }
+.inst-violin { background: var(--pay-bg); color: var(--pay-ink); }
+.inst-guitar { background: var(--fol-bg); color: var(--fol-ink); }
+.inst-drum { background: #FBE1DC; color: #8A2A1C; }
+.inst-dizi { background: var(--pro-bg); color: var(--pro-ink); }
+.inst-erhu { background: #F3E6D6; color: #6B4205; }
+.inst-vocal { background: #E2F1F1; color: #1F5656; }
+.inst-art { background: #FCE6F1; color: #8A1F5A; }
+.inst-notes { background: var(--note-bg); color: var(--note-ink); }
+.att-student.present .att-inst, .att-student.late .att-inst, .att-student.leave .att-inst { box-shadow: 0 0 0 2px #fff; }
+.att-h2 { margin: 18px 0 10px; }
+.att-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.att-admin-grid > .card { margin-top: 0; }
+.att-tcard.pending { border: 2px dashed var(--warm-grey); box-shadow: none; }
+.att-tname { font-size: 17px; }
+.att-tsum { margin: 8px 0; color: var(--ink-2); }
+.att-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.att-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; padding: 3px 10px 3px 6px; border-radius: 999px; border: 1px solid var(--border); }
+.att-chip .ico { width: 16px; height: 16px; }
+.att-chip.absent { border-color: var(--overdue); color: var(--overdue); font-weight: 600; }
+.att-chip.late { background: var(--pay-bg); color: var(--pay-ink); }
+.att-chip.leave { background: var(--fol-bg); color: var(--fol-ink); }
+td.clickable-cell { cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); }
+td.clickable-cell:hover { background: var(--surface-2); }

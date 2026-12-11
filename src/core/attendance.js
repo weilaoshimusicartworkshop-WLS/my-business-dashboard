@@ -15,6 +15,25 @@ export const nextMark = mark => CYCLE[(CYCLE.indexOf(MARKS.includes(mark) ? mark
 // Late still counts as attended.
 export const attended = mark => mark === 'present' || mark === 'late';
 
+// The instrument a student learns, as written in the sheet's 乐器 column → one of the drawn
+// icons (src/ui/icons.js). Anything not recognised shows music notes.
+const INSTRUMENT_WORDS = [
+  ['piano', /钢琴|琴键|键盘|piano|keyboard/i],
+  ['guzheng', /古筝|筝|guzheng/i],
+  ['violin', /小提琴|中提琴|大提琴|提琴|violin|viola|cello/i],
+  ['guitar', /吉他|尤克里里|ukulele|guitar|bass/i],
+  ['drum', /鼓|drum|percussion|打击/i],
+  ['dizi', /笛|箫|flute|dizi|recorder/i],
+  ['erhu', /二胡|erhu/i],
+  ['vocal', /声乐|唱|vocal|sing|voice/i],
+  ['art', /美术|画|绘|art|draw|paint/i],
+];
+export const INSTRUMENTS = [...INSTRUMENT_WORDS.map(([k]) => k), 'notes'];
+export function instrumentKey(text) {
+  const s = String(text ?? '');
+  return INSTRUMENT_WORDS.find(([, re]) => re.test(s))?.[0] || 'notes';
+}
+
 export const LIMITS = { classes: 50, students: 200, sessions: 3000, name: 80 };
 const isIso = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');

@@ -8,9 +8,9 @@ import { SITE_CONFIG } from '../src/site-config.js';
 import { workbookProfile } from '../src/data/workbook.js';
 
 test('without the variable the site keeps its default', () => {
-  assert.deepEqual(siteConfigFromEnv({}), { businessName: '' });
-  assert.deepEqual(siteConfigFromEnv({ BUSINESS_NAME: '  ', START_WITH: 'b2b' }), { businessName: '' }, 'START_WITH is no longer a setting and is ignored');
-  assert.deepEqual({ ...SITE_CONFIG }, { businessName: '' }, 'the file in src/ holds the classroom default');
+  assert.deepEqual(siteConfigFromEnv({}), { businessName: '', attendanceUrl: '' });
+  assert.deepEqual(siteConfigFromEnv({ BUSINESS_NAME: '  ', START_WITH: 'b2b' }), { businessName: '', attendanceUrl: '' }, 'START_WITH is no longer a setting and is ignored');
+  assert.deepEqual({ ...SITE_CONFIG }, { businessName: '', attendanceUrl: '' }, 'the file in src/ holds the classroom default');
 });
 
 test('BUSINESS_NAME is tidied and limited in length', () => {
@@ -50,4 +50,11 @@ test('the single-file build carries the setting inside its hashed script', async
   assert.match(body, /"?businessName"?: ?"小明家具店"/);
   const plain = await buildHtml({ businessName: '' });
   assert.doesNotMatch(plain, /小明家具店/);
+});
+
+test('ATTENDANCE_URL must be an Apps Script web app address', () => {
+  const ok = 'https://script.google.com/macros/s/AKfycbx_example-ID_1234567890/exec';
+  assert.equal(siteConfigFromEnv({ ATTENDANCE_URL: ` ${ok} ` }).attendanceUrl, ok);
+  assert.throws(() => siteConfigFromEnv({ ATTENDANCE_URL: 'https://docs.google.com/spreadsheets/d/abc/edit' }), /ATTENDANCE_URL 不对/);
+  assert.throws(() => siteConfigFromEnv({ ATTENDANCE_URL: 'https://script.google.com/macros/s/AKfycbx_example-ID_1234567890/dev' }), /ends in \/exec/);
 });

@@ -36,6 +36,14 @@ const PATHS = {
   entry: ['M5 4h10l4 4v12H5z', 'M9 12h6', 'M9 16h4'],
 };
 
+// Instruments on the Attendance page (core/attendance.js instrumentKey): the same drawings as the menu.
+Object.assign(PATHS, {
+  piano: PATHS.payments, guzheng: PATHS.overview, violin: PATHS.customers, guitar: PATHS.tasks, drum: PATHS.stock,
+  dizi: PATHS.sales, erhu: PATHS.about, vocal: PATHS.chat, notes: PATHS.brief,
+  // 调色盘 palette (art)
+  art: ['M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.9.8-1.5 1.8-1.5h2.1A3.8 3.8 0 0 0 20.5 11 8 7.5 0 0 0 12 3.5z', 'M7.5 11.5h.01', 'M9.5 7.5h.01', 'M14.5 7.5h.01', 'M17 11h.01'],
+});
+
 const SVG = 'http://www.w3.org/2000/svg'; // XML namespace name, not a network address
 
 export function icon(name, cls = '') {

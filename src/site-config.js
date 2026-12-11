@@ -4,7 +4,9 @@
 //
 //   BUSINESS_NAME  the business name shown at the top (e.g. 小明家具店); without it, the
 //                  name of the opened Excel file is shown
+//   ATTENDANCE_URL the attendance Google Sheet's web-app address (docs/ATTENDANCE_SETUP.md);
+//                  without it, the Attendance page keeps records in each browser only
 //
 // The empty value below is what the classroom file uses. npm run dev also reads the
 // variable from the environment.
-export const SITE_CONFIG = Object.freeze({ businessName: '' });
+export const SITE_CONFIG = Object.freeze({ businessName: '', attendanceUrl: '' });

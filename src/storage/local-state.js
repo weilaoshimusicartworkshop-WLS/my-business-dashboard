@@ -31,6 +31,9 @@
 //     — the "Attendance" page (core/attendance.js): the teacher's classes and who came to each
 //       lesson. Typed in by the teacher, not read from the Excel, so "Forget this file" and
 //       "Clear decisions and notes" keep it; it is removed only by deleting a class there.
+//   bd-starter.v1.attendance-login      { version, teacher, pin }
+//     — with the attendance Google Sheet: the teacher who logged in on this device, so the next
+//       lesson opens without typing the PIN again. "Log out" removes it. The admin PIN is never kept.
 //
 // One prefix per site. GitHub Pages serves every repository of an account from one address
 // (name.github.io/shop-a/, name.github.io/shop-b/) and a browser keeps one storage per address,
@@ -289,6 +292,13 @@ export function createStateStore(storage, prefix = PREFIX) {
     // The Attendance page's classes and lessons (empty lists when none).
     attendance() { return cleanAttendance(read(`${prefix}.attendance`)); },
     saveAttendance(data) { return write(`${prefix}.attendance`, cleanAttendance({ ...data, version: 1 })); },
+    // The teacher logged in to the attendance Google Sheet on this device (null when none).
+    attendanceLogin() {
+      const l = read(`${prefix}.attendance-login`);
+      return l && typeof l === 'object' && l.version === 1 && typeof l.teacher === 'string' && l.teacher.trim() && typeof l.pin === 'string' && /^\d{4,8}$/.test(l.pin) ? { teacher: l.teacher.trim().slice(0, 80), pin: l.pin } : null;
+    },
+    setAttendanceLogin({ teacher, pin }) { return write(`${prefix}.attendance-login`, { version: 1, teacher: String(teacher).slice(0, 80), pin: String(pin) }); },
+    forgetAttendanceLogin() { try { storage.removeItem(`${prefix}.attendance-login`); return true; } catch { return false; } },
     // The viewer's own Gemini API key ('' when none).
     geminiKey() { const g = read(`${prefix}.gemini`); return g && typeof g === 'object' && g.version === 1 && typeof g.key === 'string' ? g.key.trim().slice(0, 200) : ''; },
     setGeminiKey(key) { return write(`${prefix}.gemini`, { version: 1, key: String(key).trim() }); },

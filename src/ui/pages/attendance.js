@@ -8,6 +8,8 @@
 
 import { h, t, add, modal, toast } from '../dom.js';
 import { pageHead } from '../components.js';
+import { sheetConnected } from '../../net/attendance-sheet.js';
+import { renderOnlineAttendance } from './attendance-online.js';
 import { view, scenario } from '../view-state.js';
 import { rerender } from '../router.js';
 import { formatDate, todayIso, nowIso, isIsoDate } from '../../core/dates.js';
@@ -31,6 +33,13 @@ function save(d) {
 }
 
 export function renderAttendance() {
+  if (sheetConnected()) return renderOnlineAttendance();
+  const root = renderLocal();
+  root.insertBefore(h('div', { class: 'banner info' }, t('p', tr('This page is not connected to a Google Sheet yet, so attendance stays in this browser and you cannot see other teachers\' records. To let teachers log in and see everything in your back office, follow docs/ATTENDANCE_SETUP.md.'), 'small')), root.children[1] || null);
+  return root;
+}
+
+function renderLocal() {
   const d = data();
   if (!isIsoDate(state.date)) state.date = todayIso();
   if (!d.classes.some(c => c.id === state.classId)) state.classId = d.classes[0]?.id || '';

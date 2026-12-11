@@ -2,7 +2,7 @@
 # It only runs when you press "Run workflow" (Actions → Publish site). No secrets.
 # First: Settings → Pages → Build and deployment → Source: GitHub Actions.
 # Your business name is a repository variable (Settings → Secrets and variables → Actions →
-# Variables): BUSINESS_NAME. Optional; change it, then run this again. Never put a key here.
+# Variables): BUSINESS_NAME and ATTENDANCE_URL (docs/ATTENDANCE_SETUP.md). Optional; change it, then run this again. Never put a key here.
 # The built page contains no business records: each visitor opens their own Excel.
 name: Publish site
 
@@ -31,6 +31,7 @@ jobs:
       - run: npm run check
         env:
           BUSINESS_NAME: ${{ vars.BUSINESS_NAME }}
+          ATTENDANCE_URL: ${{ vars.ATTENDANCE_URL }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
